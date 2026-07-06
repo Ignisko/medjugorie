@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mladifest | International Youth Festival Medjugorje</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marian-blue: #004B87;
+            --gold: #D4AF37;
+            --light-bg: #F8F9FA;
+            --dark-text: #212529;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 120%;
+            background-color: #ffffff;
+            min-width: 180px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .lang-dropdown:hover .lang-menu {
+            display: block;
+        }
+
+        .lang-menu a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .lang-menu a:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .flag-icon {
+            border-radius: 2px;
+            object-fit: cover;
+            width: 28px;
+            height: 21px;
+            filter: saturate(0.85) brightness(0.95);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: url('hero_final_sunset.png') center 25% / cover no-repeat;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            margin-top: 80px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--gold);
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 6rem 5%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: var(--marian-blue);
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+
+        .stat-card p {
+            font-weight: 600;
+            color: #666;
+        }
+
+        /* Programme Overview */
+        .programme {
+            padding: 6rem 5%;
+            background-color: var(--marian-blue);
+            color: var(--white);
+        }
+
+        .programme-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .programme-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .time {
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--dark-text);
+            font-weight: 800;
+            min-width: 120px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event {
+            padding: 1.5rem;
+        }
+
+        .event h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #002D51;
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 5%;
+        }
+
+        footer p {
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero h2 { font-size: 1.5rem; }
+            .nav-links { display: none; } /* Add hamburger menu later */
+            .timeline-item { flex-direction: column; }
+            .time { min-width: auto; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MLADIFEST</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#">Audio & video</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="lang-dropdown">
+            <button class="lang-btn"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English <small>▼</small></button>
+            <div class="lang-menu">
+                <a href="#"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English</a>
+                <a href="#"><img src="https://flagcdn.com/w80/hr.png" class="flag-icon" alt="Croatia Flag"> Hrvatski</a>
+                <a href="#"><img src="https://flagcdn.com/w80/pl.png" class="flag-icon" alt="Poland Flag"> Polski</a>
+                <a href="#"><img src="https://flagcdn.com/w80/it.png" class="flag-icon" alt="Italy Flag"> Italiano</a>
+                <a href="#"><img src="https://flagcdn.com/w80/es.png" class="flag-icon" alt="Spain Flag"> Español</a>
+                <a href="#"><img src="https://flagcdn.com/w80/de.png" class="flag-icon" alt="Germany Flag"> Deutsch</a>
+                <a href="#"><img src="https://flagcdn.com/w80/fr.png" class="flag-icon" alt="France Flag"> Français</a>
+                <a href="#"><img src="https://flagcdn.com/w80/si.png" class="flag-icon" alt="Slovenia Flag"> Slovenščina</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h2>Medjugorje</h2>
+            <h1>International Youth Festival</h1>
+            <p>August 1 - 6, 2026 | Over 50,000 youth and 500 priests from the whole world. Prayer, testimonies, music, procession with candles, adoration, concert, dance.</p>
+            <a href="#program" class="cta-btn">View program</a>
+        </div>
+    </header>
+
+    <section class="info-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>50,000+</h3>
+                <p>Young pilgrims</p>
+            </div>
+            <div class="stat-card">
+                <h3>500+</h3>
+                <p>Priests worldwide</p>
+            </div>
+            <div class="stat-card">
+                <h3>20+</h3>
+                <p>Languages translated</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="programme">
+        <div class="programme-header">
+            <h2>Daily schedule</h2>
+            <p>A typical day of grace and joy at the festival.</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time">09:00</div>
+                <div class="event">
+                    <h4>Morning session</h4>
+                    <p>Prayer, catechesis, and testimonies behind the church.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">12:00</div>
+                <div class="event">
+                    <h4>The Angelus & recess</h4>
+                    <p>A moment of prayer followed by free time until 16:00.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">16:00</div>
+                <div class="event">
+                    <h4>Afternoon testimonies</h4>
+                    <p>Inspiring stories from communities like Cenacolo.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">18:00</div>
+                <div class="event">
+                    <h4>Holy Rosary</h4>
+                    <p>Prayed together in multiple languages.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">19:00</div>
+                <div class="event">
+                    <h4>Holy Mass</h4>
+                    <p>The center of the day, with beautiful singing and homilies.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">20:30</div>
+                <div class="event">
+                    <h4>Evening program</h4>
+                    <p>Adoration by candlelight, processions, and joyful concerts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="info-section" style="background-color: var(--white); padding-top: 4rem;">
+        <div class="programme-header">
+            <h2 style="color: var(--marian-blue);">Contact organizers</h2>
+            <p>Get in touch with the team behind the Medjugorje Youth Festival.</p>
+        </div>
+        <div class="stats-grid" style="gap: 1.5rem; max-width: 1000px;">
+            <div class="stat-card" style="text-align: center;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">General info</h4>
+                <a href="mailto:info@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">info@medjugorje.hr</a>
+            </div>
+            <div class="stat-card" style="text-align: center;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">Media & press</h4>
+                <a href="mailto:press@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">press@medjugorje.hr</a>
+            </div>
+            <div class="stat-card" style="text-align: center;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">Festival office</h4>
+                <a href="mailto:mladifest@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">mladifest@medjugorje.hr</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" style="background-color: var(--light-bg); padding-top: 2rem;">
+        <div class="programme-header">
+            <h2 style="color: var(--marian-blue);">Pilgrim resources</h2>
+            <p>Essential links for your journey to Medjugorje.</p>
+        </div>
+        <div class="stats-grid" style="gap: 1.5rem; max-width: 1000px;">
+            <a href="http://www.fhmzbih.gov.ba/latinica/PROGNOZA/P-MO.php" target="_blank" class="stat-card" style="text-decoration: none;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🌤️ Weather forecast</h4>
+            </a>
+            <a href="https://www.mladifest.com/medjugorje/razno/karta2.html" target="_blank" class="stat-card" style="text-decoration: none;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🗺️ Map of Medjugorje</h4>
+            </a>
+            <a href="http://www.medjugorje.hr/files/flash/index.aspx?panId=" target="_blank" class="stat-card" style="text-decoration: none;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🚶 Virtual walk</h4>
+            </a>
+             <a href="https://www.mladifest.com/medjugorje/obvestila/bus.htm" target="_blank" class="stat-card" style="text-decoration: none;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🚌 Bus station info</h4>
+            </a>
+             <a href="https://www.mladifest.com/medjugorje/webcami/tv%20medjugorje%20live%20webcam.htm" target="_blank" class="stat-card" style="text-decoration: none;">
+                <h4 style="color: var(--dark-text); font-size: 1.2rem;">📺 Live TV webcam</h4>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 1rem;">MLADIFEST</div>
+        <p>designed by <a href="https://afoolforjesus.org" style="color: var(--gold); text-decoration: none; font-weight: 600;">afoolforjesus.org</a></p>
+    </footer>
+
+</body>
+</html>
