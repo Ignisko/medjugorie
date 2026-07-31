@@ -3,83 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mladifest | International Youth Festival Medjugorje</title>
+    <title>37. Mladifest | Medjugorje Youth Festival 2026</title>
+    
+    <!-- SEO and Social Media Meta Tags -->
+    <meta name="description" content="August 1 - 6, 2026 &bull; Join thousands of youth and priests from around the world for 6 days of prayer, testimonies, music, and joy in Medjugorje.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://medjugorje.vercel.app/">
+    <meta property="og:title" content="37. Mladifest | Medjugorje Youth Festival 2026">
+    <meta property="og:description" content="August 1 - 6, 2026 &bull; Join thousands of youth and priests from around the world for 6 days of prayer, testimonies, music, and joy in Medjugorje.">
+    <meta property="og:image" content="https://medjugorje.vercel.app/mladifest_logo.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://medjugorje.vercel.app/">
+    <meta property="twitter:title" content="37. Mladifest | Medjugorje Youth Festival 2026">
+    <meta property="twitter:description" content="August 1 - 6, 2026 &bull; Join thousands of youth and priests from around the world for 6 days of prayer, testimonies, music, and joy in Medjugorje.">
+    <meta property="twitter:image" content="https://medjugorje.vercel.app/mladifest_logo.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="mladifest_logo.jpg" type="image/jpeg">
+
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --marian-blue: #004B87;
+            --primary: #c31d28; /* A rich red derived from the poster */
+            --primary-hover: #a01720;
+            --marian-blue: #0A2463;
             --gold: #D4AF37;
-            --light-bg: #F8F9FA;
-            --dark-text: #212529;
-            --white: #FFFFFF;
+            --dark: #121212;
+            --light: #F8F9FA;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--light-bg);
-            color: var(--dark-text);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: #333;
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Navigation */
+        h1, h2, h3, h4, .logo, .theme-text {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Nav */
         nav {
             position: absolute;
             top: 0;
             width: 100%;
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 10;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%);
         }
 
         .logo {
-            color: var(--white);
-            font-size: 1.5rem;
+            color: white;
+            font-size: 2rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: 60px;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: white;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
         .nav-links {
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
-            color: var(--white);
+            color: white;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--gold);
+            color: var(--primary);
         }
 
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            background: transparent;
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .social-icons a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Language Dropdown */
         .lang-dropdown {
             position: relative;
             display: inline-block;
         }
         
         .lang-btn {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
+            background: transparent;
             padding: 0.5rem 1.2rem;
             border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
             font-weight: 600;
             font-family: 'Outfit', sans-serif;
             font-size: 1rem;
@@ -87,13 +154,18 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .lang-menu {
             display: none;
             position: absolute;
             right: 0;
-            top: 120%;
+            top: 100%;
             background-color: #ffffff;
             min-width: 180px;
             border-radius: 12px;
@@ -131,7 +203,7 @@
             filter: saturate(0.85) brightness(0.95);
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
             position: relative;
             height: 100vh;
@@ -139,341 +211,728 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            color: var(--white);
+            color: white;
             background: url('hero_final_sunset.png') center 25% / cover no-repeat;
         }
 
-        .hero::after {
+        .hero::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.6) 0%, rgba(195, 29, 40, 0.4) 100%);
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 800px;
+            max-width: 900px;
             padding: 0 20px;
-            margin-top: 80px;
-            animation: fadeIn 1.5s ease-out;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--gold);
         }
 
         .hero h1 {
             font-size: 5rem;
             font-weight: 800;
-            margin-bottom: 1rem;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .hero h2 {
-            font-size: 2rem;
+        .theme-text {
+            font-size: 2.5rem;
             font-weight: 300;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
+            margin-bottom: 2rem;
+            font-style: italic;
         }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
+        
+        .theme-text span {
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
             opacity: 0.9;
         }
 
-        .cta-btn {
+        .btn {
             display: inline-block;
             padding: 1rem 2.5rem;
-            background-color: var(--gold);
-            color: var(--dark-text);
+            background: var(--primary);
+            color: white;
             text-decoration: none;
-            font-weight: 800;
+            font-weight: 600;
             border-radius: 50px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
         }
 
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4);
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
-        /* Info Section */
-        .info-section {
+        /* Schedule Section */
+        .schedule-section {
             padding: 6rem 5%;
-            background-color: var(--white);
-            text-align: center;
+            background-color: white;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .stat-card {
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .stat-card h3 {
-            font-size: 2.2rem;
-            color: var(--marian-blue);
-            margin-bottom: 0.2rem;
-            font-weight: 600;
-        }
-
-        .stat-card p {
-            font-weight: 600;
-            color: #666;
-        }
-
-        /* Programme Overview */
-        .programme {
-            padding: 6rem 5%;
-            background-color: var(--marian-blue);
-            color: var(--white);
-        }
-
-        .programme-header {
+        .section-header {
             text-align: center;
             margin-bottom: 4rem;
         }
 
-        .programme-header h2 {
+        .section-header h2 {
             font-size: 3rem;
+            color: var(--marian-blue);
             margin-bottom: 1rem;
         }
 
-        .timeline {
-            max-width: 800px;
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
             margin: 0 auto;
         }
 
-        .timeline-item {
+        /* Tabs */
+        .tabs {
             display: flex;
-            background: rgba(255,255,255,0.1);
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
         }
 
-        .time {
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--light);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background: #e2e6ea;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 6rem 0;
+            background-color: var(--light);
+            text-align: center;
+        }
+
+        .gallery-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 2rem 5%;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-container::-webkit-scrollbar {
+            display: none;
+        }
+        .gallery-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        .gallery-img {
+            height: 450px;
+            width: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            scroll-snap-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .time-box {
             padding: 1.5rem;
-            background: rgba(212, 175, 55, 0.9);
-            color: var(--dark-text);
+            background: var(--light);
+            color: var(--marian-blue);
             font-weight: 800;
+            font-size: 1.2rem;
             min-width: 120px;
             text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-right: 1px solid #eee;
         }
 
-        .event {
+        .event-info {
             padding: 1.5rem;
         }
 
-        .event h4 {
+        .event-info h4 {
             font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .event-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Info & Guidelines */
+        .guidelines {
+            padding: 4rem 5%;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .guideline-card {
+            background: rgba(0,0,0,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .guideline-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .guideline-card h3 {
+            font-size: 1.3rem;
             margin-bottom: 0.5rem;
         }
 
-        .event p {
-            opacity: 0.8;
-            font-size: 0.9rem;
+        .guideline-card p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 5%;
+            background-color: var(--marian-blue);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            min-width: 280px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-card p, .contact-card a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 1.1rem;
         }
 
         /* Footer */
         footer {
-            background-color: #002D51;
-            color: var(--white);
+            background-color: #051336;
+            color: white;
             text-align: center;
-            padding: 4rem 5%;
+            padding: 2rem 5%;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
 
-        footer p {
-            opacity: 0.7;
-            margin-bottom: 1rem;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-            .hero h2 { font-size: 1.5rem; }
-            .nav-links { display: none; } /* Add hamburger menu later */
+            .hero h1 { font-size: 3.5rem; }
+            .theme-text { font-size: 1.8rem; }
+            .nav-links { display: none; }
             .timeline-item { flex-direction: column; }
-            .time { min-width: auto; padding: 1rem; }
+            .time-box { border-right: none; border-bottom: 1px solid #eee; padding: 1rem; }
+            .gallery-img { height: 350px; width: 280px; }
+            .gallery-track { margin: 0; padding-right: 5%; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">MLADIFEST</div>
+        <img src="mladifest_logo.jpg" alt="Mladifest 37 Logo" class="logo-img">
         <ul class="nav-links">
             <li><a href="#">Home</a></li>
             <li><a href="#program">Program</a></li>
-            <li><a href="#">Audio & video</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#guidelines">Info</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="lang-dropdown">
-            <button class="lang-btn"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English <small>▼</small></button>
-            <div class="lang-menu">
-                <a href="#"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English</a>
-                <a href="#"><img src="https://flagcdn.com/w80/hr.png" class="flag-icon" alt="Croatia Flag"> Hrvatski</a>
-                <a href="#"><img src="https://flagcdn.com/w80/pl.png" class="flag-icon" alt="Poland Flag"> Polski</a>
-                <a href="#"><img src="https://flagcdn.com/w80/it.png" class="flag-icon" alt="Italy Flag"> Italiano</a>
-                <a href="#"><img src="https://flagcdn.com/w80/es.png" class="flag-icon" alt="Spain Flag"> Español</a>
-                <a href="#"><img src="https://flagcdn.com/w80/de.png" class="flag-icon" alt="Germany Flag"> Deutsch</a>
-                <a href="#"><img src="https://flagcdn.com/w80/fr.png" class="flag-icon" alt="France Flag"> Français</a>
-                <a href="#"><img src="https://flagcdn.com/w80/si.png" class="flag-icon" alt="Slovenia Flag"> Slovenščina</a>
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <div class="lang-dropdown">
+                <button class="lang-btn"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English <small>▼</small></button>
+                <div class="lang-menu">
+                    <a href="#"><img src="https://flagcdn.com/w80/gb.png" class="flag-icon" alt="UK Flag"> English</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/hr.png" class="flag-icon" alt="Croatia Flag"> Hrvatski</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/pl.png" class="flag-icon" alt="Poland Flag"> Polski</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/it.png" class="flag-icon" alt="Italy Flag"> Italiano</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/es.png" class="flag-icon" alt="Spain Flag"> Español</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/de.png" class="flag-icon" alt="Germany Flag"> Deutsch</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/fr.png" class="flag-icon" alt="France Flag"> Français</a>
+                    <a href="#"><img src="https://flagcdn.com/w80/si.png" class="flag-icon" alt="Slovenia Flag"> Slovenščina</a>
+                </div>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/profile.php?id=100068875476450" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/medjugorjeyouthfestival/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </nav>
 
     <header class="hero">
         <div class="hero-content">
-            <h2>Medjugorje</h2>
-            <h1>International Youth Festival</h1>
-            <p>August 1 - 6, 2026 | Over 50,000 youth and 500 priests from the whole world. Prayer, testimonies, music, procession with candles, adoration, concert, dance.</p>
-            <a href="#program" class="cta-btn">View program</a>
+            <div class="hero-date">August 1 - 6, 2026 &bull; Medjugorje</div>
+            <h1>YOUTH FESTIVAL</h1>
+            <div class="theme-text">
+                "Ad fontem! To the source!"
+            </div>
+            <a href="#program" class="btn">Discover the Program</a>
         </div>
     </header>
 
-    <section class="info-section">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>50,000+</h3>
-                <p>Young pilgrims</p>
+    <section id="program" class="schedule-section">
+        <div class="section-header">
+            <h2>Program 2026</h2>
+            <p>Join thousands of youth and priests from around the world for 6 days of prayer, testimonies, music, and joy.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('day1')">Aug 1 (Sat)</button>
+            <button class="tab-btn" onclick="openTab('day2')">Aug 2 (Sun)</button>
+            <button class="tab-btn" onclick="openTab('day3')">Aug 3 (Mon)</button>
+            <button class="tab-btn" onclick="openTab('day4')">Aug 4 (Tue)</button>
+            <button class="tab-btn" onclick="openTab('day5')">Aug 5 (Wed)</button>
+            <button class="tab-btn" onclick="openTab('day6')">Aug 6 (Thu)</button>
+        </div>
+
+        <!-- Day 1 -->
+        <div id="day1" class="tab-content active">
+            <div class="timeline-item">
+                <div class="time-box">18:00</div>
+                <div class="event-info">
+                    <h4>Rosary</h4>
+                    <p>Chapelets</p>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3>500+</h3>
-                <p>Priests worldwide</p>
+            <div class="timeline-item">
+                <div class="time-box">19:00</div>
+                <div class="event-info">
+                    <h4>Opening of the Festival</h4>
+                    <p>Holy Eucharist (Ouverture du Festival, Eucharistie)</p>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3>20+</h3>
-                <p>Languages translated</p>
+            <div class="timeline-item">
+                <div class="time-box">21:00</div>
+                <div class="event-info">
+                    <h4>Adoration</h4>
+                    <p>Adoration of the Blessed Sacrament (Adoration du Saint Sacrement)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div id="day2" class="tab-content">
+            <div class="timeline-item">
+                <div class="time-box">06:00</div>
+                <div class="event-info">
+                    <h4>Rosary on Apparition Hill</h4>
+                    <p>Rosary in front of the statue of the Virgin Mary</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">Morning</div>
+                <div class="event-info">
+                    <h4>Sunday Mass</h4>
+                    <p>Sunday Mass organized by language groups</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">16:00</div>
+                <div class="event-info">
+                    <h4>Catechesis</h4>
+                    <p>Spiritual teaching and reflection</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">17:00</div>
+                <div class="event-info">
+                    <h4>Testimonies</h4>
+                    <p>Inspiring stories of faith</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">18:00</div>
+                <div class="event-info">
+                    <h4>Rosary</h4>
+                    <p>Joyful mysteries</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">19:00</div>
+                <div class="event-info">
+                    <h4>Holy Eucharist</h4>
+                    <p>Central celebration of the day</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">20:30</div>
+                <div class="event-info">
+                    <h4>Marian Procession &amp; Adoration</h4>
+                    <p>Procession with the statue of the Virgin Mary followed by Adoration of the Blessed Sacrament</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div id="day3" class="tab-content">
+            <div class="timeline-item">
+                <div class="time-box">09:00</div>
+                <div class="event-info">
+                    <h4>Morning Program</h4>
+                    <p>Prayer, catechesis, testimonies</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">12:00</div>
+                <div class="event-info">
+                    <h4>The Angelus</h4>
+                    <p>Midday prayer</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">16:00</div>
+                <div class="event-info">
+                    <h4>Afternoon Testimonies</h4>
+                    <p>Witnesses of faith</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">18:00</div>
+                <div class="event-info">
+                    <h4>Rosary</h4>
+                    <p>Sorrowful mysteries</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">19:00</div>
+                <div class="event-info">
+                    <h4>Holy Eucharist</h4>
+                    <p>Evening Mass</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">20:30</div>
+                <div class="event-info">
+                    <h4>Meditation &amp; Prayer</h4>
+                    <p>Meditation with candles followed by prayer in front of the cross</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div id="day4" class="tab-content">
+             <div class="timeline-item">
+                <div class="time-box">09:00</div>
+                <div class="event-info">
+                    <h4>Morning Program</h4>
+                    <p>Prayer, catechesis, testimonies</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">12:00</div>
+                <div class="event-info">
+                    <h4>The Angelus</h4>
+                    <p>Midday prayer</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">16:00</div>
+                <div class="event-info">
+                    <h4>Afternoon Testimonies</h4>
+                    <p>Witnesses of faith</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">18:00</div>
+                <div class="event-info">
+                    <h4>Rosary</h4>
+                    <p>Glorious mysteries</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">19:00</div>
+                <div class="event-info">
+                    <h4>Holy Eucharist</h4>
+                    <p>Evening Mass</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">20:30</div>
+                <div class="event-info">
+                    <h4>Cenacolo Community Show</h4>
+                    <p>A powerful testimony and performance by the Cenacolo community (Spectacle du Cenacolo)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div id="day5" class="tab-content">
+             <div class="timeline-item">
+                <div class="time-box">09:00</div>
+                <div class="event-info">
+                    <h4>Morning Program</h4>
+                    <p>Prayer, catechesis, testimonies</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">12:00</div>
+                <div class="event-info">
+                    <h4>The Angelus</h4>
+                    <p>Midday prayer</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">16:00</div>
+                <div class="event-info">
+                    <h4>Afternoon Testimonies</h4>
+                    <p>Witnesses of faith</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">18:00</div>
+                <div class="event-info">
+                    <h4>Rosary</h4>
+                    <p>Luminous mysteries</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">19:00</div>
+                <div class="event-info">
+                    <h4>Holy Eucharist</h4>
+                    <p>Evening Mass</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">20:30</div>
+                <div class="event-info">
+                    <h4>Adoration &amp; Mission</h4>
+                    <p>Adoration of the Blessed Sacrament followed by sending into MISSION</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 6 -->
+        <div id="day6" class="tab-content">
+            <div class="timeline-item">
+                <div class="time-box">Dawn</div>
+                <div class="event-info">
+                    <h4>Climbing Kri&zcaron;evac</h4>
+                    <p>Individual climb up Cross Mountain (Mont&eacute;e sur le Kri&zcaron;evac)</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="time-box">05:00</div>
+                <div class="event-info">
+                    <h4>Holy Eucharist</h4>
+                    <p>Closing Mass on Kri&zcaron;evac mountain</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="program" class="programme">
-        <div class="programme-header">
-            <h2>Daily schedule</h2>
-            <p>A typical day of grace and joy at the festival.</p>
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <h2 style="color: var(--marian-blue);">Moments of Grace</h2>
+            <p style="color: #666;">Beautiful moments captured at the Medjugorje Youth Festival.</p>
         </div>
-        
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="time">09:00</div>
-                <div class="event">
-                    <h4>Morning session</h4>
-                    <p>Prayer, catechesis, and testimonies behind the church.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time">12:00</div>
-                <div class="event">
-                    <h4>The Angelus & recess</h4>
-                    <p>A moment of prayer followed by free time until 16:00.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time">16:00</div>
-                <div class="event">
-                    <h4>Afternoon testimonies</h4>
-                    <p>Inspiring stories from communities like Cenacolo.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time">18:00</div>
-                <div class="event">
-                    <h4>Holy Rosary</h4>
-                    <p>Prayed together in multiple languages.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time">19:00</div>
-                <div class="event">
-                    <h4>Holy Mass</h4>
-                    <p>The center of the day, with beautiful singing and homilies.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="time">20:30</div>
-                <div class="event">
-                    <h4>Evening program</h4>
-                    <p>Adoration by candlelight, processions, and joyful concerts.</p>
-                </div>
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <img src="gallery_1.jpg" alt="Youth Festival Candles" class="gallery-img">
+                <img src="gallery_2.jpg" alt="Youth Festival Concert" class="gallery-img">
+                <img src="gallery_3.jpg" alt="Youth Festival Prayer" class="gallery-img">
+                <img src="gallery_4.jpg" alt="Youth Festival Statue" class="gallery-img">
             </div>
         </div>
     </section>
 
-    <section id="contact" class="info-section" style="background-color: var(--white); padding-top: 4rem;">
-        <div class="programme-header">
-            <h2 style="color: var(--marian-blue);">Contact organizers</h2>
-            <p>Get in touch with the team behind the Medjugorje Youth Festival.</p>
+    <section id="guidelines" class="guidelines">
+        <div class="section-header">
+            <h2 style="color: white;">Important Information</h2>
+            <p style="color: rgba(255,255,255,0.8);">Essential guidelines for pilgrims attending the Youth Festival.</p>
         </div>
-        <div class="stats-grid" style="gap: 1.5rem; max-width: 1000px;">
-            <div class="stat-card" style="text-align: center;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">General info</h4>
-                <a href="mailto:info@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">info@medjugorje.hr</a>
+        <div class="guidelines-grid">
+            <div class="guideline-card">
+                <i class="fas fa-radio"></i>
+                <h3>What to Bring</h3>
+                <p>Equip yourself with a small FM radio with earphones, a Bible, and an umbrella.</p>
             </div>
-            <div class="stat-card" style="text-align: center;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">Media & press</h4>
-                <a href="mailto:press@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">press@medjugorje.hr</a>
+            <div class="guideline-card">
+                <i class="fas fa-language"></i>
+                <h3>Translations</h3>
+                <p>Simultaneous translation is provided in: Croatian, English, Italian, German, French, Spanish, Portuguese, Polish, Slovenian, Slovak, Hungarian, Romanian, Russian, Ukrainian, Czech, Korean, Arabic, Mandarin Chinese, Cantonese Chinese.</p>
             </div>
-            <div class="stat-card" style="text-align: center;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem; margin-bottom: 0.5rem;">Festival office</h4>
-                <a href="mailto:mladifest@medjugorje.hr" style="color: var(--gold); font-weight: 600; text-decoration: none;">mladifest@medjugorje.hr</a>
+            <div class="guideline-card">
+                <i class="fas fa-church"></i>
+                <h3>Holy Mass</h3>
+                <p>During the Youth Festival (except Sunday) there will be no morning masses for pilgrims. All pilgrims will join the youth for the evening Mass.</p>
+            </div>
+            <div class="guideline-card">
+                <i class="fas fa-users"></i>
+                <h3>Group Programs</h3>
+                <p>We kindly pray that groups participating in the Youth Festival do not organize any other program during the week.</p>
             </div>
         </div>
     </section>
 
-    <section class="info-section" style="background-color: var(--light-bg); padding-top: 2rem;">
-        <div class="programme-header">
-            <h2 style="color: var(--marian-blue);">Pilgrim resources</h2>
-            <p>Essential links for your journey to Medjugorje.</p>
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2 style="color: white;">Get in Touch</h2>
+            <p style="color: rgba(255,255,255,0.8);">Official contacts and links for the Medjugorje Youth Festival.</p>
         </div>
-        <div class="stats-grid" style="gap: 1.5rem; max-width: 1000px;">
-            <a href="http://www.fhmzbih.gov.ba/latinica/PROGNOZA/P-MO.php" target="_blank" class="stat-card" style="text-decoration: none;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🌤️ Weather forecast</h4>
-            </a>
-            <a href="https://www.mladifest.com/medjugorje/razno/karta2.html" target="_blank" class="stat-card" style="text-decoration: none;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🗺️ Map of Medjugorje</h4>
-            </a>
-            <a href="http://www.medjugorje.hr/files/flash/index.aspx?panId=" target="_blank" class="stat-card" style="text-decoration: none;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🚶 Virtual walk</h4>
-            </a>
-             <a href="https://www.mladifest.com/medjugorje/obvestila/bus.htm" target="_blank" class="stat-card" style="text-decoration: none;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem;">🚌 Bus station info</h4>
-            </a>
-             <a href="https://www.mladifest.com/medjugorje/webcami/tv%20medjugorje%20live%20webcam.htm" target="_blank" class="stat-card" style="text-decoration: none;">
-                <h4 style="color: var(--dark-text); font-size: 1.2rem;">📺 Live TV webcam</h4>
-            </a>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email Us</h3>
+                <a href="mailto:medjugorjeyouthfestival1989@gmail.com">medjugorjeyouthfestival1989@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-share-nodes"></i>
+                <h3>Social Media</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="https://www.facebook.com/profile.php?id=100068875476450" target="_blank"><i class="fab fa-facebook-f" style="font-size: 1.5rem; margin:0; color: white;"></i></a>
+                    <a href="https://www.instagram.com/medjugorjeyouthfestival/" target="_blank"><i class="fab fa-instagram" style="font-size: 1.5rem; margin:0; color: white;"></i></a>
+                </div>
+            </div>
         </div>
     </section>
 
     <footer>
-        <div class="logo" style="margin-bottom: 1rem;">MLADIFEST</div>
-        <p>designed by <a href="https://afoolforjesus.org" style="color: var(--gold); text-decoration: none; font-weight: 600;">afoolforjesus.org</a></p>
+        <img src="mladifest_logo.jpg" alt="Mladifest Logo" class="logo-img" style="margin-bottom: 1rem;">
+        <p>&copy; 2026 Medjugorje Youth Festival</p>
     </footer>
 
+    <script>
+        function openTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab content and activate button
+            document.getElementById(tabId).classList.add('active');
+            // If called from a button click, event object might not be defined if using inline onclick with no arguments.
+            // A more robust way:
+            const activeBtn = document.querySelector(`button[onclick="openTab('${tabId}')"]`);
+            if(activeBtn) activeBtn.classList.add('active');
+        }
+    </script>
 </body>
 </html>
